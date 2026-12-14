@@ -1,0 +1,15 @@
+options {
+        directory "/var/cache/bind";
+        listen-on { 127.0.0.1; 192.168.10.10; };
+        listen-on-v6 { none; };
+        
+        // Resolución recursiva SOLO para la LAN
+        recursion yes;
+        allow-query { localhost; 192.168.10.0/24; };
+        allow-recursion { localhost; 192.168.10.0/24; };
+        
+        // Reenvío de lo que no es autoritativo
+        forwarders { 1.1.1.1; 9.9.9.9; };
+        forward only;
+        dnssec-validation auto;
+};

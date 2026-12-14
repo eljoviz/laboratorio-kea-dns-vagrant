@@ -1,0 +1,20 @@
+//
+// Do any local configuration here
+//
+include "/etc/bind/transfer.key";
+// Autenticar al maestro con la clave al pedirle la zona
+server 192.168.10.10 { keys { transfer-key; }; };
+
+zone "asir.lan" {
+        type slave;
+        file "/var/cache/bind/db.asir.lan";
+        masters { 192.168.10.10; };
+        allow-transfer { none; };
+};
+
+zone "10.168.192.in-addr.arpa" {
+        type slave;
+        file "/var/cache/bind/db.10.168.192";
+        masters { 192.168.10.10; };
+        allow-transfer { none; };
+};

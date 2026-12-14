@@ -1,0 +1,24 @@
+$TTL 3600	; 1 hour
+10.168.192.in-addr.arpa. IN SOA	dns1.asir.lan. admin.asir.lan. (
+				2026102609 ; serial
+				3600       ; refresh (1 hour)
+				900        ; retry (15 minutes)
+				1209600    ; expire (2 weeks)
+				3600       ; minimum (1 hour)
+				)
+			NS	dns1.asir.lan.
+			NS	dns2.asir.lan.
+1.10.168.192.in-addr.arpa. PTR	router.asir.lan.
+10.10.168.192.in-addr.arpa. PTR	dns1.asir.lan.
+$TTL 1200	; 20 minutes
+100.10.168.192.in-addr.arpa. PTR pc-prueba.asir.lan.
+			DHCID	( AAIBg/4ZqtiqEJ087OI4MyMKHnHKDluvfDOEb62EG6Ts
+				fss= ) ; 2 1 32
+101.10.168.192.in-addr.arpa. PTR goku.asir.lan.
+			DHCID	( AAEBRUxmwOcjS7tNCpcdLLNa3nbFLRnVrUb6f95rQXG/
+				/uE= ) ; 1 1 32
+$TTL 3600	; 1 hour
+11.10.168.192.in-addr.arpa. PTR	dns2.asir.lan.
+2.10.168.192.in-addr.arpa. PTR	kea1.asir.lan.
+3.10.168.192.in-addr.arpa. PTR	kea2.asir.lan.
+50.10.168.192.in-addr.arpa. PTR	impresora.asir.lan.

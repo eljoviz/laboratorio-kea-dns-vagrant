@@ -1,0 +1,23 @@
+//
+// Do any local configuration here
+//
+include "/etc/bind/transfer.key";
+include "/etc/bind/ddns.key";
+
+zone "asir.lan" {
+        type master;
+        file "/var/lib/bind/db.asir.lan";
+        allow-transfer { key transfer-key; };
+        also-notify { 192.168.10.11; };
+        notify yes;
+        update-policy { grant ddns-key zonesub ANY; };
+};
+
+zone "10.168.192.in-addr.arpa" {
+        type master;
+        file "/var/lib/bind/db.10.168.192";
+        allow-transfer { key transfer-key; };
+        also-notify { 192.168.10.11; };
+        notify yes;
+        update-policy { grant ddns-key zonesub ANY; };
+};
